@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-lg">
+        <div class="card-body">
+            <h2 class="card-title text-center mb-4"><i class="fas fa-desktop text-info"></i>À propos de MaintiTrack</h2>
+            <section class="mb-4">
+                <h4>Présentation</h4>
+                <p>
+                    MaintiTrack est une application conçue pour faciliter le suivi et la gestion des interventions
+                    de maintenance sur les équipements informatiques. Elle centralise toutes les demandes, assure
+                    la traçabilité des réparations et améliore la communication entre techniciens et utilisateurs.
+                </p>
+            </section>
+            <section class="mb-4">
+                <h4>Objectifs</h4>
+                <ul>
+                    <li>Simplifier la gestion des pannes et interventions</li>
+                    <li>Garantir la transparence et la traçabilité des opérations</li>
+                    <li>Optimiser le temps des techniciens et réduire les erreurs</li>
+                    <li>Offrir une vue claire sur l’état du parc informatique</li>
+                </ul>
+            </section>
+
+            {% comment %} <section class="mb-4">
+                <h4>Fonctionnalités principales</h4>
+                <ul>
+                    <li>Création et suivi des fiches de maintenance</li>
+                    <li>Attribution automatique des tâches aux techniciens</li>
+                    <li>Gestion des statuts : en attente, en cours, terminée</li>
+                    <li>Historique complet des interventions</li>
+                    <li>Exportation des rapports en PDF ou Excel</li>
+                    <li>Notifications et messages de confirmation</li>
+                </ul>
+            </section> {% endcomment %}
+
+            <section class="mb-4">
+                <h4>Avantages</h4>
+                <p>
+                    MaintiTrack offre un gain de temps et une meilleure organisation pour les équipes IT,
+                    améliore la satisfaction des utilisateurs grâce à un suivi transparent, et réduit les coûts
+                    liés aux erreurs ou aux interventions répétées.
+                </p>
+            </section>
+
+            <!-- Public cible -->
+            <section class="mb-4">
+                <h4>Public cible</h4>
+                <p>
+                    L’application s’adresse aux services informatiques internes, aux entreprises disposant
+                    d’un parc informatique, ainsi qu’aux administrateurs réseau et techniciens de maintenance.
+                </p>
+            </section>
+            <section class="mb-4">
+                <h4>Équipe & Vision</h4>
+                <p>
+                    Développé avec passion par <strong>Djouka,</strong>, MaintiTrack reflète
+                    la volonté de proposer une solution simple, efficace et évolutive pour la gestion des
+                    équipements informatiques.
+                </p>
+            </section>
+
+            <section class="mb-4">
+               <ul class="list-unstyled">
+                    <li>📱 Téléphone principal : <a href="tel:+237690651955">+237 690 65 19 55</a></li>
+                </ul>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

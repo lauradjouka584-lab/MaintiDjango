@@ -1,0 +1,64 @@
+{% extends 'profile/espace_comptable.html' %}
+
+{% block content %}
+<br>
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
+    <div class="row w-100 justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="bg-white shadow rounded p-4">
+                <div class="text-center mb-4">
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                         style="width:60px; height:60px;">
+                        <i class="bi bi-currency-exchange bg-warning"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-0">Modifier le paiement</h5>
+                    <small class="text-muted">{{ object.id }}</small>
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="form-floating mb-3">
+                        {{ form.motif }}
+                        <label for="{{ form.motif.id_for_label }}">
+                            <i class="bi bi-chat-square-text text-secondary"></i> Raison du paiement
+                        </label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        {{ form.somme }}
+                        <label for="{{ form.somme.id_for_label }}">
+                            <i class="bi bi-coin text-secondary"></i> Montant versé
+                        </label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        {{ form.fiche }}
+                        <label for="{{ form.fiche.id_for_label }}">
+                            <i class="bi bi-file-earmark-text text-secondary"></i> Fiche de décharge
+                        </label>
+                    </div>
+                    <hr class="my-3">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning fw-semibold text-white" id="submitButton">
+                            <i class="fas fa-save me-1"></i> Enregistrer les modifications
+                        </button>
+                        <a href="{% url 'paiement_detail' object.pk %}" class="btn btn-outline-secondary shadow-sm">
+                            <i class="fas fa-arrow-left me-1"></i> Retour au détail
+                        </a>
+                        <a href="{% url 'paiement_list' %}" class="btn btn-outline-dark shadow-sm">
+                           <i class="bi bi-currency-exchange"></i> Liste paiements
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Accès réservé
+                </small>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

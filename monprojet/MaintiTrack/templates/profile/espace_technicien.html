@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block nav %}
+<div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#!">
+        <span class="text-danger">Mainti</span> <span class="text-white">Track</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
+            aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            {% if request.user.employe_profile.role == 'technicien' %}
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'piece_add' %}">
+                    <i class="fas fa-wrench text-secondary"></i>  Pièce
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'diagnostic_list' %}">
+                     <i class="fas fa-file-alt me-2" style="color: burlywood;"></i>Diagnostic
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'devi_add' %}">
+                    <i class="fas fa-file-alt me-1"></i>  Devis
+                </a>
+            </li>
+            <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-file-upload text-light"></i>Réparation
+                    </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-danger" href="{% url 'logout_view' %}">
+                    <i class="fas fa-sign-out-alt text-danger"></i> Déconnexion
+                </a>
+            </li> 
+            {% endif %}
+            {% if request.user.is_superuser %}
+                <li class="nav-item"><a class="nav-link btn btn-outline-primary" href="/">Accueil</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'admin_dashboard' %}"><i class="fas fa-arrow-left  me-1" style="color:aqua;"></i>Retour</a>
+                </li> 
+            {% endif %}       
+        </ul>
+    </div>
+</div>
+{% endblock %}
+    
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">
+            <i class="bi bi-person-badge me-2"></i> Bonjour {{ user.username }}
+        </h2>
+        <p class="text-muted">Fiches de décharge  assignées</p>
+    </div>
+    {% if fiches %}
+        <div class="row g-4">
+            {% for decharge in fiches %}
+                <div class="col-lg-6">
+                    <div class="card shadow border-0 h-100">
+                        <div class="card-header bg-success text-white d-flex justify-content-between">
+                            <span>
+                                <i class="bi bi-file-earmark-text"></i>
+                                Fiche N°{{ decharge.numDecharge }}
+                            </span>
+                        </div>
+                        {# Contenu #}
+                        <div class="card-body">
+                            <p><i class="fas fa-laptop text-danger me-2"></i>
+                                <strong>Équipement :</strong>{{ decharge.equipement }}
+                            </p>
+                            <p><i class="fas fa-tools text-warning me-2"></i>
+                                <strong>Panne :</strong>
+                                {{ decharge.panne.libelle }}
+                            </p>
+                            <p> <i class="bi bi-calendar-event me-2"></i>
+                                <strong>Date RDV :</strong>
+                                {{ decharge.dateRdv|date:"d M Y H:i" }}
+                            </p>
+                        </div>
+                        <div class="card-footer bg-light d-flex justify-content-end gap-2">
+                            <a href="{% url 'decharge_detail' decharge.pk %}"
+                               class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-eye"></i> Voir
+                            </a>
+                            <a href="{% url 'fiche_traiter' decharge.pk %}"
+                               class="btn btn-success btn-sm">
+                                <i class="bi bi-check-circle"></i> Traiter
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center mt-5">
+            <i class="bi bi-info-circle me-2"></i>
+            Aucune fiche ne vous a encore été assignée.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block footer %}     
+{% endblock %}

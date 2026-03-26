@@ -1,0 +1,94 @@
+{% extends 'profile/espace_technicien.html' %}
+
+{% block content %}
+<br>
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
+    <div class="row w-100 justify-content-center">
+        <div class="col-md-10 col-lg-8">
+
+            <div class="bg-white shadow rounded p-4">
+
+                <div class="text-center mb-4">
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                         style="width:60px; height:60px;">
+                        <i class="fas fa-file-invoice-dollar fa-lg text-warning"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-0">Créer un devis</h5>
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <div class="form-floating mb-3">
+                        {{ form.diagnostic }}
+                        <label for="{{ form.diagnostic.id_for_label }}">
+                            <i class="fas fa-stethoscope me-1 text-secondary"></i> Diagnostic lié
+                        </label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        {{ form.reference }}
+                        <label for="{{ form.reference.id_for_label }}">
+                            <i class="fas fa-hashtag me-1 text-secondary"></i> Référence
+                        </label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        {{ form.mainOeuvre }}
+                        <label for="{{ form.mainOeuvre.id_for_label }}">
+                            <i class="fas fa-tools me-1 text-secondary"></i> Main d'œuvre
+                        </label>
+                    </div>
+                        {{ lignes.management_form }}
+                            {% for formset_form in lignes %}
+                                <div class="row g-2 mb-3 align-items-end">
+                                    <div class="col-4">
+                                        <label class="form-label small fw-semibold text-muted">Désignation</label>
+                                        {{ formset_form.piece }}
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label small fw-semibold text-muted">Prix unitaire</label>
+                                        <div class="input-group input-group-sm">
+                                            {{ formset_form.prixUnit }}
+                                        </div>
+                                    </div>
+                                    <div class="col-2">
+                                        <label class="form-label small fw-semibold text-muted">Quantité</label>
+                                        {{ formset_form.quantite }}
+                                    </div>
+                                    <div class="col-2 d-flex align-items-center justify-content-center">
+                                        {% if formset_form.DELETE %}
+                                            <div class="form-check">
+                                                {{ formset_form.DELETE }}
+                                                <label class="form-check-label small text-danger">Supprimer</label>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                    <hr class="my-3">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success fw-semibold">
+                            <i class="fas fa-save me-1"></i> Enregistrer le devis
+                        </button>
+                        <a href="{% url 'devi_list' %}" class="btn btn-outline-secondary shadow-sm">
+                            <i class="fas fa-file-alt me-1"></i>  Liste des devis
+                        </a>
+                        <a href="{% url 'piece_add' %}" class="btn btn-outline-info shadow-sm">
+                            <i class="fas fa-file-alt me-1"></i>  Insérer une pièce
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Accès réservé
+                </small>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

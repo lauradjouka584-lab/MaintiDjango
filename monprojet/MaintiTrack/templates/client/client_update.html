@@ -1,0 +1,78 @@
+{% extends 'profile/espace_receptionniste.html' %}
+
+{% block content %}
+<br>
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
+    <div class="row w-100 justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="bg-white shadow rounded p-4">
+                <div class="text-center mb-4">
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                         style="width:60px; height:60px;">
+                        <i class="fas fa-user-edit fa-lg text-warning"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-0">Modifier le client</h5>
+                    <small class="text-muted">{{ object.get_nom_complet }}</small>
+                </div>
+
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+
+                    <div class="form-floating mb-3">
+                        {{ form.name }}
+                        <label for="{{ form.name.id_for_label }}">
+                            <i class="fas fa-user me-1 text-secondary"></i> Nom
+                        </label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        {{ form.prenom }}
+                        <label for="{{ form.prenom.id_for_label }}">
+                            <i class="fas fa-user me-1 text-secondary"></i> Prénom
+                        </label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        {{ form.telephone }}
+                        <label for="{{ form.telephone.id_for_label }}">
+                            <i class="fas fa-phone me-1 text-secondary"></i> Contact
+                        </label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        {{ form.quartier }}
+                        <label for="{{ form.quartier.id_for_label }}">
+                            <i class="fas fa-map-marker-alt me-1 text-secondary"></i> Quartier
+                        </label>
+                    </div>
+                    <hr class="my-3">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning fw-semibold text-white" id="submitButton">
+                            <i class="fas fa-save me-1"></i> Enregistrer les modifications
+                        </button>
+                        <a href="{% url 'client_detail' object.pk %}" class="btn btn-outline-secondary shadow-sm">
+                            <i class="fas fa-arrow-left me-1"></i> Retour au détail
+                        </a>
+                        <a href="{% url 'client_list' %}" class="btn btn-outline-dark shadow-sm">
+                            <i class="fas fa-users me-1"></i> Liste des clients
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Accès réservé
+                </small>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block footer %}
+                
+{% endblock %}

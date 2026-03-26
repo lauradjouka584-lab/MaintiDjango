@@ -1,0 +1,50 @@
+{% extends 'profile/espace_receptionniste.html' %}
+
+{% block content %}
+<br>
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
+    <div class="row w-100 justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="bg-white shadow rounded p-4">
+                <div class="text-center mb-4">
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                         style="width:60px; height:60px;">
+                        <i class="fas fa-tools fa-lg text-warning"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-0">Modifier le diagnostic</h5>
+                    <small class="text-muted">{{ pannes.id}}</small>
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                        <div class="form-floating mb-3">
+                            {{ form.libelle }}
+                            <label for="{{ form.libelle.id_for_label }}">
+                                <i class="fas fa-exclamation-triangle me-1 text-warning"></i>Libellé de la panne
+                            </label>
+                        </div>
+                    <hr class="my-3">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning fw-semibold text-white" id="submitButton">
+                            <i class="fas fa-save me-1"></i> Enregistrer les modifications
+                        </button>
+                        <a href="{% url 'panne_list' %}" class="btn btn-outline-success shadow-sm">
+                            <i class="fas fa-exclamation-triangle me-1"></i>Pannes existantes
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Accès réservé
+                </small>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+

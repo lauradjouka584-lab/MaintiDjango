@@ -1,0 +1,80 @@
+{% extends 'profile/espace_technicien.html' %}
+
+{% block content %}
+<br>
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
+    <div class="row w-100 justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="bg-white shadow rounded p-4">
+                <div class="text-center mb-4">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                         style="width:60px; height:60px;">
+                        <i class="fas fa-tools text-success"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-0">Nouveau diagnotic</h5>
+                    {% if fiche %}
+                    <small class="text-muted">
+                        Fiche N°{{ fiche.numDecharge }} — {{ fiche.equipement }}
+                    </small>
+                    {% endif %}
+                </div>
+                <form method="POST" action="{% if fiche %}{% url 'fiche_traiter' fiche.pk %}{% endif %}" novalidate>
+                    {% csrf_token %}
+                    <div class="form-floating mb-3">
+                        {{ form.constatations }}
+                        <label for="{{ form.constatations.id_for_label }}">
+                            <i class="fas fa-eye text-secondary"></i> Remarques observées lors du diagnostic
+                        </label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        {{ form.conclusion }}
+                        <label for="{{ form.conclusion.id_for_label }}">
+                            <i class="fas fa-flag-checkered text-secondary"></i> Véritable problème de l'équipement
+                        </label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        {{ form.solutions }}
+                        <label for="{{ form.solutions.id_for_label }}">
+                            <i class="fas fa-lightbulb text-secondary"></i> Recommandations faites par le technicien 
+                        </label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        {{ form.heureDebut }}
+                        <label for="{{ form.heureDebut.id_for_label }}">
+                            <i class="fas fa-clock text-secondary"></i> Début du diagnostic
+                        </label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        {{ form.heureFin }}
+                        <label for="{{ form.heureFin.id_for_label }}">
+                            <i class="fas fa-clock text-secondary"></i> Fin du diagnostic
+                        </label>
+                    </div>
+
+                    <hr class="my-3">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success fw-semibold">
+                            <i class="fas fa-save me-1"></i> Enregistrer
+                        </button>
+                        <a href="{% url 'diagnostic_list' %}" class="btn btn-outline-primary shadow-sm">
+                            <i class="fas fa-tools me-1"></i> Diagnostics effectués
+                        </a>
+                        <a href="{% url 'espace_technicien'  request.user.employe_profile.matricule %}" class="btn btn-outline-secondary shadow-sm">
+                            <i class="fas fa-times me-1"></i> Annuler
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Accès réservé 
+                </small>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

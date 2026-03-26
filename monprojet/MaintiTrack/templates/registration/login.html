@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Connexion — MaintiTrack{% endblock %}
+
+{% block nav %}
+<div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#!">
+        <span class="text-danger">Mainti</span> <span class="text-white">Track</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+            aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+                <a class="nav-link btn btn-outline-primary" href="/">Accueil</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-danger btn btn-outline-primary" href="{% url 'logout_view' %}">
+                    <i class="fas fa-sign-out-alt text-danger "></i> Déconnexion
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg--success">
+    <div class="row w-100 justify-content-center">
+        <div class="col-md-9 col-lg-7 col-xl-6">
+            <div class="card shadow-lg rounded-4 border-0 overflow-hidden">
+                <div class="row g-0">
+
+                    {# colonne de gauche #}
+                    <div class="col-md-6 p-4 p-md-5 bg-white">
+
+                        <div class="text-center mb-4">
+                            <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                 style="width:65px; height:65px;">
+                                <i class="fas fa-tools fa-lg text-success"></i>
+                            </div>
+                            <h4 class="fw-bold mb-0">
+                                <span class="text-success">Mainti</span><span class="text-danger">Track</span>
+                            </h4>
+                            <small class="text-muted">Connexion à votre espace</small>
+                        </div>
+
+                        <form method="POST" action="" novalidate>
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="username" class="form-label fw-semibold text-secondary small">
+                                    <i class="fas fa-user me-1"></i> Nom d'utilisateur
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-user text-muted"></i>
+                                    </span>
+                                    <input type="text" class="form-control" id="username" name="username" placeholder="Entrez votre identifiant" required autofocus>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="password" class="form-label fw-semibold text-secondary small">
+                                    <i class="fas fa-lock me-1"></i> Mot de passe
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fas fa-lock text-muted"></i>
+                                    </span>
+                                    <input type="password" class="form-control"  id="password"  name="password"  placeholder="Entrez votre mot de passe" required>
+                                </div>
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button class="btn btn-success btn-lg fw-semibold" type="submit">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Se connecter
+                                </button>
+                            </div>
+
+                            <div class="text-center">
+                                <a href="{% url 'password_reset' %}" class="text-muted small text-decoration-none">
+                                    <i class="fas fa-key me-1"></i> Mot de passe oublié ?
+                                </a>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    {# colonne de droite #}
+                    <div class="col-md-6 d-none d-md-flex flex-column align-items-center justify-content-center p-4 bg-success">
+
+                        <img src="{% static 'MaintiTrack/images/m2.png' %}" alt="MaintiTrack" class="img-fluid rounded-3 shadow mb-4 bg-white">
+
+                        <h5 class="text-white fw-bold text-center mb-2">
+                            Bienvenue sur MaintiTrack
+                        </h5>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    {% block footer %}
+                
+    {% endblock %}
+</div>
+{% endblock %}

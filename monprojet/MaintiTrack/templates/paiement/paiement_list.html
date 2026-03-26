@@ -1,0 +1,107 @@
+{% extends 'profile/espace_comptable.html' %}
+ 
+{% block content %}
+<br>
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold text-dark mb-0">
+            <i class="bi bi-currency-exchange text-primary"></i> Liste des Paiements
+        </h4>
+        <a href="{% url 'paiement_add' %}" class="btn btn-success fw-semibold shadow-sm">
+            <i class="bi bi-currency-exchange me-1"></i> Encaisser
+        </a>
+    </div>
+
+    {% if paiements %}
+        <div class="bg-white shadow rounded p-3">
+            <table class="table table-hover table-bordered align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th><i class="fas fa-user me-1 text-secondary"></i>Client</th>
+                        <th><i class="bi bi-chat-square-text text-secondary"></i> Raison du paiement</th>
+                        <th><i class="bi bi-coin text-secondary"></i> Montant versé</th>
+                        <th><i class="bi bi-file-earmark-text text-secondary"></i> Fiche de décharge</th>
+                        <th><i class="fas fa-user me-1 text-secondary"></i>Comptable</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for paiement in paiements %}
+                    <tr>
+                        <td><strong>{{ paiement.fiche.equipement.client.get_nom_complet }}</strong></td>
+                        <td>
+                            {% if paiement.est_diagnostic %}
+                                <span class="badge bg-primary"><i class="fas fa-stethoscope me-1"></i>Diagnostic
+                                </span>
+                                {% elif paiement.est_devis %}
+                                <span class="badge bg-info"><i class="fas fa-file-invoice me-1"></i>Devis
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>{{ paiement.somme }}</td>
+                        <td>{{ paiement.fiche }}</td>
+                        <td>{{ paiement.comptable }}</td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-1">
+                                <a href="{% url 'paiement_detail' paiement.pk %}"
+                                   class="btn btn-sm btn-outline-info"
+                                   title="Voir le détail">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{% url 'paiement_update' paiement.pk %}"
+                                   class="btn btn-sm btn-outline-warning"
+                                   title="Modifier">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{% url 'paiement_delete' paiement.pk %}"
+                                   class="btn btn-sm btn-outline-danger"
+                                   title="Supprimer">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if is_paginated %}
+            <nav class="mt-4 d-flex justify-content-center">
+                <ul class="pagination shadow-sm">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                                <i class="fas fa-chevron-left"></i> Précédent
+                            </a>
+                        </li>
+                    {% endif %}
+                    <li class="page-item disabled">
+                        <span class="page-link text-muted">
+                            Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                                Suivant <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+
+    {% else %}
+        <div class="bg-white shadow rounded p-5 text-center">
+            <i class="bi bi-currency-exchange text-primary"></i>
+            <h5 class="text-muted">Aucun paiement enregistré pour le moment</h5>
+            <a href="{% url 'paiement_add' %}" class="btn btn-success mt-3">
+                <i class="fas fa-user-plus me-1"></i> Ajouter 
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

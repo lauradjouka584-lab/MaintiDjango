@@ -1,0 +1,58 @@
+{% extends 'profile/espace_receptionniste.html' %}
+
+{% block content %}
+<br>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="bg-white shadow rounded p-4">
+
+                <div class="text-center mb-4">
+                    <h5 class="fw-bold text-dark mb-0">{{ clients.get_nom_complet }}</h5>
+                    <small class="text-muted">Client depuis {{ clients.created_at|date:"d M Y" }}</small>
+                </div>
+
+                <hr>
+
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-phone me-2"></i> Téléphone</span>
+                        <strong>{{ clients.telephone }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-map-marker-alt me-2"></i> Quartier</span>
+                        <strong>{{ clients.quartier }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-headset me-2"></i> Réceptionniste</span>
+                        <strong>{{ clients.receptionniste }}</strong>
+                    </li>
+                    {# get_nombre_equipements() → equipement_set.count() dans le modèle #}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-desktop me-2"></i> Équipements</span>
+                        <span class="badge bg-info text-dark fs-6">
+                            {{ nombre_equipements }}
+                        </span>
+                    </li>
+                </ul>
+
+                <div class="d-grid gap-2">
+                    <a href="{% url 'client_update' clients.pk %}"
+                       class="btn btn-warning fw-semibold text-white">
+                        <i class="fas fa-edit me-1"></i> Modifier ce client
+                    </a>
+                    <a href="{% url 'client_delete' clients.pk %}"
+                       class="btn btn-outline-danger">
+                        <i class="fas fa-trash me-1"></i> Supprimer ce client
+                    </a>
+                    <a href="{% url 'client_list' %}"
+                       class="btn btn-outline-secondary shadow-sm">
+                        <i class="fas fa-arrow-left me-1"></i> Retour à la liste
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

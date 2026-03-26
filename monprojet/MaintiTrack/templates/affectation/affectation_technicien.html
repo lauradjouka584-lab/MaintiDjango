@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block nav %}
+<div class="container">
+    <a class="navbar-brand fw-bold" href="#!"><span class="text-danger">Mainti</span><span class="text-white">Track</span>
+    </a>
+    <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+                <a class="nav-link" href="/">Accueil</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'admin_dashboard' %}">DashBoard</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-danger" href="{% url 'logout_view' %}">
+                    <i class="fas fa-sign-out-alt text-danger"></i> Déconnexion
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-cog me-2"></i>
+                        Assigner un technicien — Fiche N°{{ fiche.numDecharge }}
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-secondary mb-4">
+                        <strong><i class="fas fa-desktop me-1"></i>Équipement :</strong> {{ fiche.equipement }}<br>
+                        <strong><i class="fas fa-exclamation-circle me-1"></i>Problème :</strong> {{ fiche.description }}<br>
+                        <strong><i class="fas fa-hourglass-half me-1 text-warning me-1"></i>Statut actuel :</strong> {{ fiche.get_statut_display }}
+                    </div>
+                    <form method="post" action="{% url 'affectation_technicien' fiche.pk %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-secondary small">
+                                <i class="fas fa-user-cog me-1"></i> Technicien à assigner
+                            </label>
+                            {{ form.technicien }}
+                        </div>
+                        <div class="d-flex gap-2 justify-content-end">
+                            <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i> Annuler
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check me-1"></i> Confirmer l'assignation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

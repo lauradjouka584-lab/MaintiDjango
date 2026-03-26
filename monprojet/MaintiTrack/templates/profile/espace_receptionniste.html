@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block nav %}
+<div class="container-fluid d-flex justify-content-between">
+    <a class="navbar-brand fw-bold" href="#!">
+        <span class="text-danger">Mainti</span> <span class="text-white">Track</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+            aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            {% if request.user.employe_profile.role == 'receptionniste' %}
+                {% if receptionniste %}
+                <li class="nav-item"><a class="nav-link" href="#">Accueil</a></li>
+                <li class="nav-item">
+                    <a class="nav-link text-danger" href="{% url 'logout_view' %}">
+                        <i class="fas fa-sign-out-alt text-danger"></i> Déconnexion
+                    </a>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'client_add' %}">
+                        <i class="fas fa-user-plus text-primary"></i> Client
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'equipement_add' %}">
+                        <i class="fas fa-desktop text-info"></i> Équipement
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'panne_add' %}">
+                        <i class="fas fa-exclamation-circle text-warning"></i> Panne
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'decharge_add' %}">
+                        <i class="fas fa-file-upload text-danger"></i> Fiche Décharge
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-file-download text-warning"></i> Fiche Restitution
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'espace_receptionniste' request.user.employe_profile.matricule %}"><i class="fas fa-arrow-left  me-1" style="color:aqua;"></i>Retour</a>
+                </li> 
+                {% endif %}
+            {% endif %}
+            {% if request.user.is_superuser %}
+                <li class="nav-item"><a class="nav-link btn btn-outline-primary" href="/">Accueil</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'admin_dashboard' %}"><i class="fas fa-arrow-left  me-1" style="color:aqua;"></i>Retour</a>
+                </li> 
+            {% endif %}  
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<header class="py-4 bg-light border-bottom mb-4">
+    <div class="container">
+        <div class="text-center">
+            <h1 class="fw-bold">Bienvenue {{ user.username }}</h1>
+            <p class="text-muted">Tableau de bord - Réception des équipements en maintenance</p>
+        </div>
+    </div>
+</header>
+<div class="container">
+    <div class="row text-center">
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-body">
+                    <i class="fas fa-user-plus fs-1 text-primary"></i>
+                    <h5 class="mt-3">Nouveau client</h5>
+                    <p class="text-muted">Enregistrer un client</p>
+                    <a href="{% url 'client_add' %}" class="btn btn-outline-primary"> Ajouter</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-body">
+                    <i class="fas fa-desktop fs-1 text-info"></i>
+                    <h5 class="mt-3">Nouvel équipement</h5>
+                    <p class="text-muted">Enregistrer un appareil</p>
+                    <a href="{% url 'equipement_add' %}" class="btn btn-outline-info">
+                        Ajouter
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-body">
+                    <i class="fas fa-exclamation-circle fs-1 text-warning"></i>
+                    <h5 class="mt-3">Déclarer une panne</h5>
+                    <p class="text-muted">Signaler un problème</p>
+                    <a href="{% url 'panne_add' %}" class="btn btn-outline-warning">Déclarer</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-body">
+                    <i class="fas fa-file-upload fs-1 text-success"></i>
+                    <h5 class="mt-3">Fiche de décharge</h5>
+                    <p class="text-muted">Créer une fiche</p>
+                    <a href="{% url 'decharge_add' %}" class="btn btn-outline-success"> Créer</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow border-0">
+                <div class="card-header bg-success text-white">
+                    Activités du jour
+                </div>
+                <div class="card-body">
+                    {% if equipements_aujourdhui %}
+                    <ul class="list-group list-group-flush"> {#list-group-flush eléve les bordures#}
+                        {% for equipement in equipements_aujourdhui %}
+                        <li class="list-group-item">
+                            <strong>{{ equipement.client.name }}</strong><br> {{ equipement.marque }} - {{ equipement.typeEquipement }}<br>
+                            <small class="text-muted"> Reçu à : {{ equipement.register_at|date:"d M Y" }}</small>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-muted"> {# texte en gris #}
+                        Aucun équipement reçu aujourd'hui
+                    </p>
+                    {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block footer %}      
+{% endblock %}
+

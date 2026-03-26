@@ -1,0 +1,69 @@
+{% extends 'profile/espace_technicien.html' %}
+
+{% block content %}
+<br>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-10">
+            <div class="bg-white shadow rounded p-4">
+
+                <div class="text-center mb-4">
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                         style="width:60px; height:60px;">
+                        <i class="fas fa-tools text-warning"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-0"> Diagnostic </h5>
+                    <small class="text-muted">crée le : <strong>{{ diagnostics.pk }}</strong></small>
+                </div>
+
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-exclamation-circle me-1"></i> Equipement</span>
+                        <strong>{{ diagnostics.affectation.fiche.equipement}}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-user me-1"></i> Technicien</span>
+                        <strong>{{ diagnostics.affectation.technicien.get_nom_complet }}</strong>
+                    </li>
+                    <li class="list-group-item">
+                        <span class="text-muted"><i class="fas fa-eye me-1"></i> Remarques</span>
+                        <p class="mb-0 fw-semibold">{{ diagnostics.constatations }}</p>
+                    </li>
+                    <li class="list-group-item">
+                        <span class="text-muted"><i class="fas fa-flag-checkered text-secondary"></i> Problème réel</span>
+                        <p class="mb-0 fw-semibold">{{ diagnostics.conclusion }}</p>
+                    </li>
+                    <li class="list-group-item">
+                        <span class="text-muted"><i class="as fa-lightbulb text-secondary"></i> Recommandations</span>
+                        <p class="mb-0 fw-semibold">{{diagnostics.solutions }}</p>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-clock" style="color: aqua;"></i> Début du diagnostic</span>
+                        <i>{{ diagnostics.heureDebut }}</i>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-clock text-secondary"></i> Fin du diagnostic</span>
+                        <i>{{ diagnostics.heureFin }}</i>
+                    </li>
+                </ul>
+
+                <div class="d-grid gap-2">
+                    <a href="{% url 'diagnostic_update' diagnostics.pk %}"
+                       class="btn btn-warning fw-semibold text-white">
+                        <i class="fas fa-edit me-1"></i> Modifier 
+                    </a>
+                    <a href="{% url 'diagnostic_delete' diagnostics.pk %}"
+                       class="btn btn-outline-danger">
+                        <i class="fas fa-trash me-1"></i> Supprimer 
+                    </a>
+                    <a href="{% url 'diagnostic_list' %}"
+                       class="btn btn-outline-secondary shadow-sm">
+                        <i class="fas fa-arrow-left me-1"></i> Retour à la liste
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'profile/espace_receptionniste.html' %}
+
+{% block content %}
+<br>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="bg-white shadow rounded p-4">
+
+                <div class="text-center mb-4">
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                         style="width:60px; height:60px;">
+                        <i class="fas fa-edit fa-lg text-warning"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-0">Fiche de décharge </h5>
+                    <small class="text-muted">crée le : <strong>{{ decharges.dateJour }}</strong></small>
+                </div>
+
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-laptop me-1"></i> Equipement</span>
+                        <strong>{{ decharges.equipement }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-exclamation-circle me-1"></i> Panne</span>
+                        <strong>{{ decharges.panne}}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-exclamation-circle me-1"></i>  Description</span>
+                        <strong>{{ decharges.description |truncatechars:60}}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fa-duotone fa-solid fa-bar-progress-half text-info"></i> Statut</span>
+                        <strong>{{ decharges.statut }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fa-jelly-fill fa-regular fa-calendar"></i> Date de création</span>
+                        <strong>{{ decharges.dateRdv }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fa-jelly-fill fa-regular fa-calendar"></i> Date de rendez-vous</span>
+                        <strong>{{ decharges.dateRdv }}</strong>
+                    </li>
+                </ul>
+
+                <div class="d-grid gap-2">
+                    {% if request.user.employe_profile.role == 'receptionniste' %}
+                        <a href="{% url 'decharge_update' decharges.pk %}"
+                        class="btn btn-warning fw-semibold text-white">
+                            <i class="fas fa-edit me-1"></i> Modifier cette fiche
+                        </a>
+                        <a href="{% url 'decharge_delete' decharges.pk %}"
+                        class="btn btn-outline-danger">
+                            <i class="fas fa-trash me-1"></i> Supprimer cette fiche
+                        </a>
+                        <a href="{% url 'decharge_list' %}"
+                        class="btn btn-outline-secondary shadow-sm">
+                            <i class="fas fa-arrow-left me-1"></i> Retour à la liste
+                        </a>
+                    {% endif %}
+                    {% if request.user.employe_profile.role == 'technicien' %}
+                        <a href="{% url 'espace_technicien' request.user.employe_profile.matricule %}" class="btn btn-outline-secondary shadow-sm">
+                            <i class="fas fa-arrow-left me-1"></i> Retour
+                        </a>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

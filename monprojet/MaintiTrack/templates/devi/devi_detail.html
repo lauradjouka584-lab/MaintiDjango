@@ -1,0 +1,89 @@
+{% extends 'profile/espace_technicien.html' %}
+
+{% block content %}
+<br>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="bg-white shadow rounded p-4">
+
+                <div class="text-center mb-4">
+                    <h5 class="fw-bold text-dark mb-0">{{ devis.reference }}</h5>
+                    <small class="text-muted">créé par {{ devis.diagnostic.affectation.technicien}} le{{ devis.date_creation }}</small>
+                </div>
+                <hr>
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"> <i class="fas fa-hashtag me-1 text-secondary"></i> Référence</span>
+                        <strong>{{ devis.reference }}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">Equipement</span>
+                        <strong>{{ devis.diagnostic.affectation.fiche.equipement}}</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-muted"><i class="fas fa-tools me-1 text-secondary"></i> Main d'œuvre</span>
+                        <strong>{{ devis.mainOeuvre }}</strong>
+                    </li>
+                        {% if devis.is_approuvate %}
+                            <span class="badge bg-success">Oui</span>
+                        {% else %}
+                            <span class="badge bg-danger">Non</span>
+                        {% endif %}
+                    </li>
+                </ul>
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th><i class="fas fa-puzzle-piece me-1"></i> Pièce</th>
+                                <th><i class="fas fa-tag me-1"></i> Prix unitaire</th>
+                                <th><i class="fas fa-sort-numeric-up me-1"></i> Quantité</th>
+                                <th><i class="fas fa-calculator me-1"></i> Total HT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ligne in lignes %}
+                            <tr>
+                                <td>{{ ligne.piece }}</td>
+                                <td>{{ ligne.prixUnit }} FCFA</td>
+                                <td>{{ ligne.quantite }}</td>
+                                <td><strong>{{ ligne.calculer_prix_ht }} FCFA</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-warning">
+                                <td colspan="3" class="text-end fw-bold">
+                                    Total (pièces + main d'œuvre)
+                                </td>
+                                <td><strong>{{ prix_total }} FCFA</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="d-grid gap-2">
+                    {% if request.user.employe_profile.role == 'technicien' %}
+                    <a href="{% url 'devi_update' devis.pk %}" class="btn btn-warning fw-semibold text-white">
+                        <i class="fas fa-edit me-1"></i> Modifier
+                    </a>
+                    <a href="{% url 'devi_delete' devis.pk %}" class="btn btn-outline-danger">
+                        <i class="fas fa-trash me-1"></i> Supprimer ce devis
+                    </a>
+                    <a href="{% url 'devi_list' %}" class="btn btn-outline-secondary shadow-sm">
+                        <i class="fas fa-arrow-left me-1"></i> Retour 
+                    </a>
+                    {% endif %}
+                    {% if request.user.is_superuser%}
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary shadow-sm">
+                            <i class="fas fa-arrow-left me-1"></i> Retour
+                        </a>
+                        <a href="{% url 'devi_update' devis.pk %}" class="btn btn-warning fw-semibold text-white">
+                        <i class="fas fa-edit me-1"></i> Modifier
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

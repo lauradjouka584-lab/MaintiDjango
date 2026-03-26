@@ -1,0 +1,49 @@
+{% extends 'profile/espace_technicien.html' %}
+
+{% block content %}
+<br>
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
+    <div class="row w-100 justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="bg-white shadow rounded p-4">
+                <div class="text-center mb-4">
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                        style="width:60px; height:60px;">
+                        <i class="fas fa-wrench text-secondary"></i> </i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-0">Modifier </h5>
+                    <small class="text-muted">{{ pieces.id}}</small>
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="form-floating mb-3">
+                        {{ form.designation }}
+                        <label for="{{ form.designation.id_for_label }}">
+                            <i class="fas fa-tag text-primary"></i>Désignation
+                        </label>
+                    </div>
+                    <hr class="my-3">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning fw-semibold text-white" id="submitButton">
+                            <i class="fas fa-save me-1"></i> Enregistrer les modifications
+                        </button>
+                        <a href="{% url 'piece_list' %}" class="btn btn-outline-success shadow-sm">
+                            <i class="fas fa-users me-1"></i>Pièces en base
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="text-center mt-3">
+                <small class="text-muted">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Accès réservé
+                </small>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

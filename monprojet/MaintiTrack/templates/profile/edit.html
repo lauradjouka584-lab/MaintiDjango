@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1> Modification des informations des employes</h1>
+    <br>
+    <form action="" method="POST">
+        {{ user_form.as_p }}
+        {{ employe_form.as_p }}
+        {% csrf_token %}
+        <button type="submit">Save</button>
+    
+{% endblock %}
